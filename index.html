@@ -18,33 +18,69 @@
             font-family: 'Inter', sans-serif;
             background-color: var(--brand-light-grey);
         }
+        
+        /* Navigation Links */
         .nav-link {
             transition: background-color 0.3s, color 0.3s, transform 0.2s;
             background-color: var(--brand-light-purple);
             color: white;
-            border-radius: 0.5rem; /* rounded-md */
+            border-radius: 0.5rem;
             font-weight: 500;
+            flex-shrink: 0; /* Prevents shrinking in horizontal mobile view */
+            white-space: nowrap;
         }
         .nav-link:hover {
             background-color: var(--brand-light-green);
-            transform: translateX(2px);
+        }
+        @media (min-width: 768px) {
+            .nav-link:hover {
+                transform: translateX(2px);
+            }
+            .nav-link {
+                white-space: normal; /* Allow wrapping on desktop sidebar */
+            }
         }
         .nav-link.active {
             background-color: var(--brand-dark-purple);
             color: white;
             font-weight: 700;
         }
+
+        /* Hide scrollbar for mobile nav but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Content Panels */
         .content-panel {
             display: none;
+            animation: fadeIn 0.3s ease-in-out;
         }
         .content-panel.active {
             display: block;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         /* Custom list styles */
         .info-list li {
             position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            margin-bottom: 0.25rem;
+            font-size: 0.85rem;
+        }
+        @media (min-width: 768px) {
+            .info-list li {
+                font-size: 0.9rem;
+                margin-bottom: 0.35rem;
+            }
         }
         .info-list li::before {
             content: '✓';
@@ -55,27 +91,28 @@
         }
     </style>
 </head>
-<body class="text-slate-800 flex items-center justify-center min-h-screen p-4">
+<body class="text-slate-800 flex items-center justify-center min-h-screen p-2 sm:p-4">
 
-    <div id="activity-container" class="w-full max-w-6xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+    <div id="activity-container" class="w-full bg-white p-3 sm:p-4 rounded-2xl shadow-lg">
         
-        <div class="text-center mb-8">
-            <h1 class="text-2xl sm:text-3xl font-bold" style="color: var(--brand-dark-purple);">A Guide to Common Autoclave Faults</h1>
-            <p class="text-slate-600 mt-2">Select a fault from the menu on the left to learn about its potential causes and what to do.</p>
+        <div class="text-center mb-3 md:mb-4">
+            <h1 class="text-lg sm:text-xl md:text-2xl font-bold" style="color: var(--brand-dark-purple);">A Guide to Common Autoclave Faults</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Select a fault from the menu to learn about its causes and actions.</p>
         </div>
 
-        <div class="flex flex-col md:flex-row gap-8">
+        <div class="flex flex-col md:flex-row gap-3 md:gap-4">
             <!-- Navigation Menu -->
-            <aside class="w-full md:w-1/3 lg:w-1/4 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <h2 class="text-lg font-semibold text-slate-700 mb-4 text-center">Common Faults</h2>
-                <nav id="fault-nav" class="flex flex-col space-y-2">
+            <aside class="w-full md:w-1/3 lg:w-1/4 bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
+                <h2 class="text-sm md:text-base font-semibold text-slate-700 mb-2 md:mb-3 text-left md:text-center">Common Faults</h2>
+                <!-- Added horizontal scroll (overflow-x-auto) for mobile, flex-col for desktop -->
+                <nav id="fault-nav" class="flex flex-row md:flex-col gap-2 overflow-x-auto no-scrollbar snap-x pb-1 md:pb-0">
                     <!-- Nav links will be dynamically inserted here -->
                 </nav>
             </aside>
 
             <!-- Content Display Area -->
             <main class="w-full md:w-2/3 lg:w-3/4">
-                <div id="content-area">
+                <div id="content-area" class="bg-white rounded-xl">
                     <!-- Content panels will be dynamically inserted here -->
                 </div>
             </main>
@@ -88,7 +125,7 @@
             const faultGuideData = [
                 { 
                     id: 1, 
-                    title: "Packs Emerge Wet or Damp",
+                    title: "Packs Emerge Wet", // Shortened title slightly for mobile pills
                     content: {
                         problem: "After the cycle is complete, instrument packs are wet or have significant moisture. This is a sterilisation failure, as damp packs can wick bacteria.",
                         causes: [
@@ -107,7 +144,7 @@
                 },
                 { 
                     id: 2, 
-                    title: "Cycle Fails to Start / Aborts",
+                    title: "Cycle Fails/Aborts",
                     content: {
                         problem: "The autoclave does not begin its cycle when started, or it stops partway through, often with an error code.",
                         causes: [
@@ -126,7 +163,7 @@
                 },
                 { 
                     id: 3, 
-                    title: "Fails to Reach Temp/Pressure",
+                    title: "Temp/Pressure Fails",
                     content: {
                         problem: "The autoclave struggles to reach or maintain the required temperature and pressure for sterilisation, which results in a cycle failure.",
                         causes: [
@@ -143,7 +180,7 @@
                 },
                 { 
                     id: 4, 
-                    title: "Indicator Strip Fails",
+                    title: "Indicator Fails",
                     content: {
                         problem: "A chemical indicator strip inside a pack or the tape on the outside fails to change to the correct 'pass' colour.",
                         causes: [
@@ -161,7 +198,7 @@
                 },
                 { 
                     id: 5, 
-                    title: "Visible Steam/Water Leak",
+                    title: "Steam/Water Leak",
                     content: {
                         problem: "During the cycle, you can see steam escaping or water dripping from around the door seal.",
                         causes: [
@@ -185,44 +222,44 @@
             // --- FUNCTIONS ---
 
             function initializeActivity() {
-                // Create welcome message
+                // Create welcome message (Compact Version)
                 const welcomePanel = document.createElement('div');
                 welcomePanel.id = 'content-welcome';
-                welcomePanel.className = 'content-panel active p-4';
+                welcomePanel.className = 'content-panel active pt-2 md:pt-0 md:p-2';
                 welcomePanel.innerHTML = `
-                    <h3 class="text-xl font-bold mb-4" style="color: var(--brand-dark-purple);">Welcome to the Fault Guide</h3>
-                    <p class="text-slate-600">Identifying and responding to autoclave faults is a critical skill for ensuring patient safety. A malfunctioning steriliser can compromise instruments and pose a significant infection risk.</p>
-                    <p class="mt-4 text-slate-600">Use the menu to explore the most common issues you might encounter. Understanding the 'why' behind a fault will help you troubleshoot effectively and know when to call for a professional service technician.</p>
+                    <h3 class="text-base md:text-lg font-bold mb-1 md:mb-2" style="color: var(--brand-dark-purple);">Welcome to the Fault Guide</h3>
+                    <p class="text-xs md:text-sm text-slate-600 mb-1.5">Identifying and responding to autoclave faults is a critical skill for ensuring patient safety. A malfunctioning steriliser can compromise instruments and pose a significant infection risk.</p>
+                    <p class="text-xs md:text-sm text-slate-600">Use the menu to explore common issues. Understanding the 'why' behind a fault helps you troubleshoot effectively and know when to call a professional technician.</p>
                 `;
                 contentArea.appendChild(welcomePanel);
 
                 // Create nav links and content panels
                 faultGuideData.forEach((item, index) => {
-                    // Create Nav Link
+                    // Create Nav Link (Adjusted padding/text sizes for compact fit)
                     const navLink = document.createElement('a');
                     navLink.href = '#';
-                    navLink.className = 'nav-link block p-4 text-center';
+                    navLink.className = 'nav-link block py-1.5 px-3 md:p-2 text-xs md:text-sm text-center snap-start';
                     navLink.textContent = item.title;
                     navLink.dataset.target = `content-${item.id}`;
                     faultNav.appendChild(navLink);
 
-                    // Create Content Panel
+                    // Create Content Panel (Adjusted spacing to be tighter)
                     const contentPanel = document.createElement('div');
                     contentPanel.id = `content-${item.id}`;
-                    contentPanel.className = 'content-panel p-4';
+                    contentPanel.className = 'content-panel pt-2 md:pt-0 md:p-2';
                     contentPanel.innerHTML = `
-                        <h3 class="text-xl font-bold mb-4" style="color: var(--brand-dark-purple);">${item.title}</h3>
-                        <div class="space-y-6">
+                        <h3 class="text-base md:text-lg font-bold mb-2 md:mb-3" style="color: var(--brand-dark-purple);">${item.title}</h3>
+                        <div class="space-y-3 md:space-y-4">
                             <div>
-                                <h4 class="font-semibold text-lg text-slate-700 mb-2">The Problem</h4>
-                                <p class="text-slate-600">${item.content.problem}</p>
+                                <h4 class="font-semibold text-sm md:text-base text-slate-700 mb-0.5">The Problem</h4>
+                                <p class="text-xs md:text-sm text-slate-600 leading-snug">${item.content.problem}</p>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-lg text-slate-700 mb-2">Possible Causes</h4>
+                                <h4 class="font-semibold text-sm md:text-base text-slate-700 mb-0.5">Possible Causes</h4>
                                 <ul class="info-list text-slate-600">${item.content.causes.map(cause => `<li>${cause}</li>`).join('')}</ul>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-lg text-slate-700 mb-2">What To Do</h4>
+                                <h4 class="font-semibold text-sm md:text-base text-slate-700 mb-0.5">What To Do</h4>
                                 <ul class="info-list text-slate-600">${item.content.actions.map(action => `<li>${action}</li>`).join('')}</ul>
                             </div>
                         </div>
@@ -242,6 +279,9 @@
                         // Update nav links
                         faultNav.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
                         e.target.classList.add('active');
+
+                        // Scroll pill into view on mobile
+                        e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
 
                         // Update content panels
                         contentArea.querySelectorAll('.content-panel').forEach(panel => panel.classList.remove('active'));
